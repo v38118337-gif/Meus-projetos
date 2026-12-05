@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { formatarPreco, type AgendamentoAdmin, type StatusAgendamento } from '../../lib/types'
+import { formatarPreco, type AgendamentoAdmin } from '../../lib/types'
+import type { StatusAgendamento } from '../../lib/types'
 
 interface Props {
   agendamentos: AgendamentoAdmin[]
@@ -67,8 +68,8 @@ export default function AbaAgenda({ agendamentos, onStatus }: Props) {
           return (
             <article key={a.id} className="agenda-admin-item">
               <div className="agenda-admin-info">
-                <span className={`status ${CORES_STATUS[a.status]}`}>
-                  {ROTULO_STATUS[a.status]}
+                <span className={`status ${CORES_STATUS[a.status as StatusAgendamento]}`}>
+                  {ROTULO_STATUS[a.status as StatusAgendamento]}
                 </span>
                 <h3>
                   {a.cliente_nome}{' '}

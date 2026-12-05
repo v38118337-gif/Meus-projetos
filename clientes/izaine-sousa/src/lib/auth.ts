@@ -1,20 +1,36 @@
+import { useState } from 'react'
 import { supabase } from './supabase'
+import { erroAmigavel } from './seguranca'
 
-// O acesso ao painel é validado no banco: a política RLS das tabelas de
-// gestão só permite operações para quem está em admin_users. O login aqui
-// autentica via Supabase Auth; a checagem de papel acontece no servidor.
+// O acesso ao painel é validado no banco: as políticas RLS das tabelas de
+// gestão só permitem operações para quem está cadastrado em admin_users.
 export async function signIn(email: string, senha: string): Promise<string | null> {
-  const { error } = await supabase.auth.signInWithPassword({ email, senha })
-  if (error) return 'E-mail ou senha incorretos.'
-  return null
+  try {
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password: senha,
+    })
+    if (error) return 'E-mail ou senha incorretos.'
+
+    // Confirma que a conta tem papel de admin (checagem real vem do banco).
+    const { data, error: erroAdmin } = await supabase
+      .from('admin_users')
+      .select('user_id')
+      .maybeSingle()
+    if (erroAdmin || !data) {
+      await supabase.auth.signOut()
+      return 'Esta conta não tem acesso de administração.'
+    }
+    return null
+  } catch (e) {
+    return erroAmigavel(e)
+  }
 }
 
 export async function signOut() {
-  await supabase.auth.signOut()
-}
-
-export function isAdmin(): boolean {
-  // Estado inicial otimista apenas para escolher a tela; a validação real
-  // acontece nas políticas RLS a cada operação.
-  return supabase.auth.getUser !== undefined
+  try {
+    await supabase.auth.signOut()
+  } catch {
+    // sessão já encerrada
+  }
 }

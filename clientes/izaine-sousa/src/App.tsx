@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isAdmin, signIn, signOut } from './lib/auth'
+import { isAdmin, signOut } from './lib/auth'
 import { useConfiguracoes } from './lib/hooks'
 import Header from './components/Header'
 import Hero from './components/Hero'

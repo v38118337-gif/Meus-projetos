@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import { signIn } from '../../lib/auth'
-
 interface Props {
   onFechar: () => void
   onEntrou: () => void
