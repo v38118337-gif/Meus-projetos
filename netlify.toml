@@ -1,0 +1,12 @@
+# Deploy do site da Izaine Sousa (monorepo multi-clientes).
+# O build roda dentro da pasta do cliente; a raiz do repositório não é publicada.
+[build]
+  base = "clientes/izaine-sousa"
+  command = "npm run build"
+  publish = "dist"
+
+# SPA: o painel administrativo usa rotas de cliente, sempre servir o index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
