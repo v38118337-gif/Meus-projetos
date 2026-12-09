@@ -133,18 +133,21 @@ function BookingModal({ services, professionals, onClose, onDone }) {
   async function submit(e) {
     e.preventDefault(); setBusy(true); setMessage('');
     const startsAt = new Date(form.date + 'T' + form.time + ':00-03:00').toISOString();
-    const { error } = await supabase.rpc('create_public_booking', {
-      p_customer_name: form.name, p_phone: form.phone, p_email: form.email || null,
-      p_service_id: form.service, p_professional_id: form.professional,
-      p_starts_at: startsAt, p_customer_notes: form.notes || null
+    const { data, error } = await supabase.functions.invoke('public-booking', {
+      body: {
+        name: form.name, phone: form.phone, email: form.email || null,
+        service_id: form.service, professional_id: form.professional,
+        starts_at: startsAt, notes: form.notes || null, website: ''
+      }
     });
     setBusy(false);
-    if (error) { setMessage(error.message || 'Não foi possível solicitar esse horário.'); return; }
+    if (error || data?.error) { setMessage(data?.error || error?.message || 'Não foi possível solicitar esse horário.'); return; }
     onDone('Solicitação enviada! O studio confirmará seu agendamento.');
     onClose();
   }
   if (!services.length || !professionals.length) return <div className="modal-backdrop" onMouseDown={onClose}><div className="booking-modal compact" onMouseDown={e=>e.stopPropagation()}><button className="modal-close" onClick={onClose}>×</button><span className="section-kicker">AGENDAMENTO</span><h2>Estamos organizando<br/><em>a agenda.</em></h2><p>Os horários serão liberados assim que os serviços e profissionais forem cadastrados. Volte em breve.</p><button className="button button-dark" onClick={onClose}>Entendi</button></div></div>;
   return <div className="modal-backdrop" onMouseDown={onClose}><div className="booking-modal" onMouseDown={e=>e.stopPropagation()}><button className="modal-close" onClick={onClose}>×</button><span className="section-kicker">AGENDE SEU MOMENTO</span><h2>Vamos encontrar<br/><em>seu horário.</em></h2><form onSubmit={submit}>
+    <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" className="honeypot" />
     <label>Seu nome<input required minLength="2" value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
     <div className="form-row"><label>WhatsApp / telefone<input required value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} placeholder="(11) 99999-9999"/></label><label>E-mail (opcional)<input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label></div>
     <label>Serviço<select required value={form.service} onChange={e=>setForm({...form,service:e.target.value,professional:'',time:''})}><option value="">Selecione</option>{services.map(s=><option key={s.id} value={s.id}>{s.name} · {money(s.promotional_price_cents ?? s.price_cents)}</option>)}</select></label>
