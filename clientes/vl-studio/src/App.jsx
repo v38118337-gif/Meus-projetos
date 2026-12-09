@@ -118,7 +118,7 @@ function BookingModal({ services, professionals, onClose, onDone }) {
   useEffect(() => { supabase.from('business_hours').select('*').eq('active', true).then(({data}) => setHours(data || [])); }, []);
   const slots = useMemo(() => {
     if (!form.date || !selectedService || !form.professional) return [];
-    const date = new Date(form.date + 'T12:00:00');
+    const date = new Date(form.date + 'T12:00:00Z');
     const hour = hours.find(h => h.weekday === date.getDay());
     if (!hour) return [];
     const [oh, om] = hour.opens_at.split(':').map(Number);
