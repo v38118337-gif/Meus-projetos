@@ -188,7 +188,7 @@ function Admin() {
   }, [session]);
 
   async function load() {
-    const [a,s,p,g] = await Promise.all([
+    const [a,s,p,g,h] = await Promise.all([
       supabase.from('appointments').select('id,starts_at,ends_at,status,customer_notes,customers(full_name,phone),services(name),professionals(display_name)').order('starts_at',{ascending:true}).limit(100),
       supabase.from('services').select('*').order('sort_order'),
       supabase.from('professionals').select('*').order('display_name'),
