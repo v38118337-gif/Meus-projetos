@@ -16,7 +16,8 @@ Site institucional responsivo com integração ao Supabase, painel administrativ
 ## Recursos implementados
 - Site público com apresentação, serviços dinâmicos, galeria, avaliações e endereço.
 - Painel em `/admin` com autenticação Supabase.
-- Cadastro e ativação de serviços e profissionais.
+- Cadastro e ativação de serviços e profissionais, com vínculo entre eles.
+- Configuração de horários de funcionamento.
 - Upload de imagens para o Supabase Storage.
 - Gestão do estado dos agendamentos.
 - Solicitação pública de agendamento com validação no banco de dados.
