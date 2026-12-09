@@ -2,8 +2,7 @@
 
 - **Nome do site:** VL Studio de Beleza.
 - **Cliente / responsável:** Valéria Guedes Limoni Malta.
-- **Endereço informado:** Rua José Bonassa, 108.
-- **Cidade / bairro / CEP:** pendentes de confirmação.
+- **Endereço informado:** Rua José Bonassa, 108 — Vila Feital, Mauá–SP, CEP 09333-400.
 - **Hospedagem:** ainda não configurada; Netlify é a hospedagem planejada.
 - **Login de hospedagem:** não informado.
 - **Senha:** manter exclusivamente em cofre de senhas; nunca registrar neste documento ou no GitHub.
@@ -23,6 +22,6 @@ Informações comerciais serão publicadas somente após confirmação; credenci
 3. Instalar dependências e executar os comandos que serão registrados no README técnico.
 
 ## Última alteração
-- **O que mudou:** confirmação do nome do negócio, responsável e endereço parcial; registro desses dados nas configurações do Supabase.
+- **O que mudou:** endereço completo confirmado e registrado na documentação e nas configurações do Supabase.
 - **Quando:** 09/12/2026.
 - **Quem:** ChatGPT, a pedido do responsável pelo projeto.
