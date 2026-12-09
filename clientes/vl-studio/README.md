@@ -6,8 +6,7 @@ Este diretório mantém o projeto do salão separado dos demais clientes do repo
 - Identificador interno: `vl-studio`.
 - Nome do negócio: **VL Studio de Beleza**.
 - Responsável: **Valéria Guedes Limoni Malta**.
-- Endereço informado: **Rua José Bonassa, 108**.
-- Cidade, bairro e CEP: ainda não informados; não completar por suposição.
+- Endereço informado: **Rua José Bonassa, 108 — Vila Feital, Mauá–SP, CEP 09333-400**.
 - WhatsApp visto na arte enviada: (11) 96433-1946 — confirmar antes de publicar.
 - Serviços e preços vistos na arte precisam ser reconfirmados antes de exibição pública.
 
@@ -23,7 +22,6 @@ As configurações de identificação e endereço foram registradas em `site_set
 - Não versionar segredos, chaves privadas ou senhas. Usar variáveis de ambiente e cofre de senhas.
 
 ## Próximas etapas
-1. Confirmar cidade, bairro e CEP do endereço.
-2. Confirmar serviços, preços, telefone e horários.
-3. Implementar o site e painel administrativo conectados ao Supabase.
-4. Configurar armazenamento, políticas de acesso e publicação no Netlify.
+1. Confirmar serviços, preços, telefone e horários.
+2. Implementar o site e painel administrativo conectados ao Supabase.
+3. Configurar armazenamento, políticas de acesso e publicação no Netlify.
