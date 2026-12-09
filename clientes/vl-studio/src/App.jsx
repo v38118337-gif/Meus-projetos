@@ -170,6 +170,7 @@ function Admin() {
   const [services, setServices] = useState([]);
   const [professionals, setProfessionals] = useState([]);
   const [gallery, setGallery] = useState([]);
+  const [hours, setHours] = useState([]);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -192,8 +193,9 @@ function Admin() {
       supabase.from('services').select('*').order('sort_order'),
       supabase.from('professionals').select('*').order('display_name'),
       supabase.from('gallery_items').select('*').order('sort_order'),
+      supabase.from('business_hours').select('*').order('weekday'),
     ]);
-    setAppointments(a.data || []); setServices(s.data || []); setProfessionals(p.data || []); setGallery(g.data || []);
+    setAppointments(a.data || []); setServices(s.data || []); setProfessionals(p.data || []); setGallery(g.data || []); setHours(h.data || []);
   }
   useEffect(() => { if (profile) load(); }, [profile]);
   async function login(e) {
@@ -221,6 +223,25 @@ function Admin() {
     }
     form.reset();load();
   }
+  async function saveHours(e) {
+    e.preventDefault(); const form = e.currentTarget; const values = new FormData(form);
+    for (let weekday = 0; weekday < 7; weekday++) {
+      const active = values.get('active-' + weekday) === 'on';
+      const existing = hours.find(item => item.weekday === weekday);
+      if (active) {
+        const opens_at = values.get('open-' + weekday);
+        const closes_at = values.get('close-' + weekday);
+        const slot_interval_minutes = Number(values.get('interval-' + weekday));
+        if (!opens_at || !closes_at || opens_at >= closes_at) { setError('Confira os horários de abertura e fechamento de cada dia ativo.'); return; }
+        const {error} = await supabase.from('business_hours').upsert({weekday,opens_at,closes_at,slot_interval_minutes,active:true},{onConflict:'weekday'});
+        if (error) { setError(error.message); return; }
+      } else if (existing) {
+        const {error} = await supabase.from('business_hours').update({active:false}).eq('weekday',weekday);
+        if (error) { setError(error.message); return; }
+      }
+    }
+    load();
+  }
   async function addGallery(e) {
     e.preventDefault(); const form = e.currentTarget; const f = new FormData(form); const file=f.get('image');
     if (!file || !file.size) return;
@@ -233,12 +254,13 @@ function Admin() {
   }
   if (!session) return <div className="admin-login"><a href="/" className="back-home">← Voltar ao site</a><div className="login-card"><span className="brand-mark">VL</span><span className="section-kicker">PAINEL ADMINISTRATIVO</span><h1>Acesso do<br/><em>studio.</em></h1><form onSubmit={login}><label>E-mail<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Senha<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error && <p className="form-error">{error}</p>}<button className="button button-dark submit-button" disabled={busy}>{busy?'Entrando...':'Entrar no painel'} ↗</button></form><p className="form-hint">Acesso restrito à equipe autorizada.</p></div></div>;
   if (!profile) return <div className="admin-login"><div className="login-card"><span className="section-kicker">VERIFICANDO ACESSO</span><h2>Um instante...</h2>{error && <p className="form-error">{error}</p>}</div></div>;
-  return <div className="admin-shell"><aside className="admin-sidebar"><a href="/" className="brand"><span className="brand-mark">VL</span><span><b>VL Studio</b><small>ADMINISTRAÇÃO</small></span></a><p>Olá, {profile.full_name || 'equipe'}.</p>{[['appointments','Agendamentos'],['services','Serviços'],['team','Profissionais'],['gallery','Galeria']].map(([id,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}<button className="logout" onClick={()=>supabase.auth.signOut()}>Sair da conta ↗</button></aside>
-    <main className="admin-content"><div className="admin-top"><div><span className="section-kicker">GESTÃO DO STUDIO</span><h1>{({appointments:'Agendamentos',services:'Serviços',team:'Profissionais',gallery:'Galeria'})[tab]}</h1></div><button className="button button-outline" onClick={load}>Atualizar ↻</button></div>
+  return <div className="admin-shell"><aside className="admin-sidebar"><a href="/" className="brand"><span className="brand-mark">VL</span><span><b>VL Studio</b><small>ADMINISTRAÇÃO</small></span></a><p>Olá, {profile.full_name || 'equipe'}.</p>{[['appointments','Agendamentos'],['services','Serviços'],['team','Profissionais'],['hours','Horários'],['gallery','Galeria']].map(([id,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}<button className="logout" onClick={()=>supabase.auth.signOut()}>Sair da conta ↗</button></aside>
+    <main className="admin-content"><div className="admin-top"><div><span className="section-kicker">GESTÃO DO STUDIO</span><h1>{({appointments:'Agendamentos',services:'Serviços',team:'Profissionais',hours:'Horários',gallery:'Galeria'})[tab]}</h1></div><button className="button button-outline" onClick={load}>Atualizar ↻</button></div>
     {error && <p className="admin-alert">{error}<button onClick={()=>setError('')}>×</button></p>}
     {tab==='appointments' && <div className="admin-list">{appointments.length?appointments.map(a=><article key={a.id} className="admin-row"><div><strong>{a.customers?.full_name || 'Cliente'}</strong><p>{a.services?.name} · {a.professionals?.display_name}</p><small>{new Date(a.starts_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · {a.customers?.phone}</small></div><div className="row-actions"><span className={'status '+a.status}>{a.status}</span><select value={a.status} onChange={e=>updateStatus(a.id,e.target.value)}><option value="pending">Pendente</option><option value="confirmed">Confirmado</option><option value="completed">Concluído</option><option value="cancelled">Cancelado</option><option value="no_show">Não compareceu</option></select></div></article>):<p className="admin-empty">Ainda não há solicitações de agendamento.</p>}</div>}
     {tab==='services' && <><form className="admin-form" onSubmit={addService}><h3>Cadastrar serviço</h3><div className="form-row"><label>Nome<input name="name" required/></label><label>Duração (minutos)<input name="duration" type="number" min="5" max="600" defaultValue="60" required/></label><label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required/></label></div><label>Descrição<input name="description"/></label><button className="button button-dark">Adicionar serviço</button></form><div className="admin-list">{services.map(s=><article className="admin-row" key={s.id}><div><strong>{s.name}</strong><p>{s.duration_minutes} min · {money(s.price_cents)}</p></div><button className="small-action" onClick={async()=>{await supabase.from('services').update({active:!s.active}).eq('id',s.id);load();}}>{s.active?'Desativar':'Ativar'}</button></article>)}</div></>}
     {tab==='team' && <><form className="admin-form" onSubmit={addProfessional}><h3>Cadastrar profissional</h3><label>Nome<input name="name" required/></label><label>Apresentação<input name="bio"/></label><fieldset><legend>Serviços realizados</legend>{services.map(s=><label className="check-label" key={s.id}><input type="checkbox" name="services" value={s.id}/>{s.name}</label>)}</fieldset><button className="button button-dark">Adicionar profissional</button></form><div className="admin-list">{professionals.map(p=><article className="admin-row" key={p.id}><strong>{p.display_name}</strong><button className="small-action" onClick={async()=>{await supabase.from('professionals').update({active:!p.active}).eq('id',p.id);load();}}>{p.active?'Desativar':'Ativar'}</button></article>)}</div></>}
+    {tab==='hours' && <form className="admin-form hours-form" onSubmit={saveHours}><h3>Horários de funcionamento</h3><p className="form-hint">Preencha somente os dias em que o studio atende. Esses horários controlam as opções exibidas no agendamento público.</p>{['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'].map((day,i)=>{const h=hours.find(item=>item.weekday===i);return <div className="hours-row" key={i}><label className="hours-active"><input type="checkbox" name={'active-'+i} defaultChecked={!!h?.active}/>{day}</label><label>Abre<input type="time" name={'open-'+i} defaultValue={h?.opens_at?.slice(0,5)||''}/></label><label>Fecha<input type="time" name={'close-'+i} defaultValue={h?.closes_at?.slice(0,5)||''}/></label><label>Intervalo<select name={'interval-'+i} defaultValue={h?.slot_interval_minutes||15}><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></div>})}<button className="button button-dark">Salvar horários</button></form>}
     {tab==='gallery' && <><form className="admin-form" onSubmit={addGallery}><h3>Adicionar foto à galeria</h3><label>Título<input name="title"/></label><label>Imagem<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required/></label><p className="form-hint">JPG, PNG ou WebP · até 8 MB. As imagens publicadas ficam visíveis no site.</p><button className="button button-dark" disabled={busy}>{busy?'Enviando...':'Enviar imagem'}</button></form><div className="admin-list">{gallery.map(g=><article className="admin-row" key={g.id}><div><strong>{g.title || g.storage_path}</strong><small>{g.published?'Publicada':'Oculta'}</small></div><button className="small-action" onClick={async()=>{await supabase.from('gallery_items').update({published:!g.published}).eq('id',g.id);load();}}>{g.published?'Ocultar':'Publicar'}</button></article>)}</div></>}
     </main></div>;
 }
