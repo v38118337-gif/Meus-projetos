@@ -1,27 +1,32 @@
 # VL Studio de Beleza
 
-Este diretório mantém o projeto do salão separado dos demais clientes do repositório.
+Site institucional responsivo com integração ao Supabase, painel administrativo protegido e solicitação de agendamento.
 
 ## Identificação
-- Identificador interno: `vl-studio`.
-- Nome do negócio: **VL Studio de Beleza**.
-- Responsável: **Valéria Guedes Limoni Malta**.
-- Endereço informado: **Rua José Bonassa, 108 — Vila Feital, Mauá–SP, CEP 09333-400**.
-- WhatsApp visto na arte enviada: (11) 96433-1946 — confirmar antes de publicar.
-- Serviços e preços vistos na arte precisam ser reconfirmados antes de exibição pública.
+- **Responsável:** Valéria Guedes Limoni Malta.
+- **Endereço:** Rua José Bonassa, 108 — Vila Feital, Mauá–SP, CEP 09333-400.
+- **Projeto Supabase:** `rydeghrphfmdpchybtwe` (sa-east-1).
+- **Hospedagem:** Netlify planejado; criar um site separado apontando para esta pasta.
 
-## Banco de dados
-Projeto Supabase independente: `rydeghrphfmdpchybtwe` (região `sa-east-1`).
-O banco possui estrutura inicial para equipe, serviços, profissionais, clientes, agenda, galeria, avaliações, promoções e configurações.
-As configurações de identificação e endereço foram registradas em `site_settings`; nenhum dado de outra marca foi reutilizado.
+## Executar localmente
+1. Entre nesta pasta: `cd clientes/vl-studio`.
+2. Instale dependências: `npm install`.
+3. Inicie: `npm run dev`.
 
-## Regras de trabalho
-- Manter este projeto isolado em `clientes/vl-studio/`.
-- Não alterar `clientes/izaine-sousa/`.
-- Trabalhar somente na branch `organizacao/multi-clientes`; nunca enviar alterações para `main`.
-- Não versionar segredos, chaves privadas ou senhas. Usar variáveis de ambiente e cofre de senhas.
+## Recursos implementados
+- Site público com apresentação, serviços dinâmicos, galeria, avaliações e endereço.
+- Painel em `/admin` com autenticação Supabase.
+- Cadastro e ativação de serviços e profissionais.
+- Upload de imagens para o Supabase Storage.
+- Gestão do estado dos agendamentos.
+- Solicitação pública de agendamento com validação no banco de dados.
+- Bucket de galeria com leitura pública e escrita restrita à equipe autorizada.
 
-## Próximas etapas
-1. Confirmar serviços, preços, telefone e horários.
-2. Implementar o site e painel administrativo conectados ao Supabase.
-3. Configurar armazenamento, políticas de acesso e publicação no Netlify.
+## Configuração inicial
+Leia [ADMIN-SETUP.md](./ADMIN-SETUP.md) para criar o primeiro usuário administrador e configurar o Netlify.
+
+## Regras do repositório
+- Este projeto fica isolado em `clientes/vl-studio/`.
+- Trabalhar somente na branch `organizacao/multi-clientes`.
+- Não modificar `main`, `index.html` da raiz ou `clientes/izaine-sousa/`.
+- Nunca versionar senhas, service_role ou chaves secretas.
