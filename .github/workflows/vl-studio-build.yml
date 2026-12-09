@@ -1,0 +1,28 @@
+name: VL Studio — build
+
+on:
+  push:
+    branches:
+      - organizacao/multi-clientes
+    paths:
+      - "clientes/vl-studio/**"
+      - ".github/workflows/vl-studio-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: clientes/vl-studio
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build production bundle
+        run: npm run build
