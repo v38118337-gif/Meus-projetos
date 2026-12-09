@@ -203,12 +203,12 @@ function Admin() {
     if (error) setError(error.message); else load();
   }
   async function addService(e) {
-    e.preventDefault(); const f = new FormData(e.currentTarget);
+    e.preventDefault(); const form = e.currentTarget; const f = new FormData(form);
     const {error} = await supabase.from('services').insert({name:f.get('name'),description:f.get('description'),duration_minutes:Number(f.get('duration')),price_cents:Math.round(Number(f.get('price'))*100),active:true});
-    if (error) setError(error.message); else {e.currentTarget.reset();load();}
+    if (error) setError(error.message); else {form.reset();load();}
   }
   async function addProfessional(e) {
-    e.preventDefault(); const f = new FormData(e.currentTarget);
+    e.preventDefault(); const form = e.currentTarget; const f = new FormData(form);
     const {data,error} = await supabase.from('professionals').insert({display_name:f.get('name'),bio:f.get('bio'),active:true}).select().single();
     if (error) {setError(error.message);return;}
     const chosen = f.getAll('services');
@@ -216,17 +216,17 @@ function Admin() {
       const {error:linkError} = await supabase.from('professional_services').insert(chosen.map(service_id=>({professional_id:data.id,service_id})));
       if (linkError) setError(linkError.message);
     }
-    e.currentTarget.reset();load();
+    form.reset();load();
   }
   async function addGallery(e) {
-    e.preventDefault(); const f = new FormData(e.currentTarget); const file=f.get('image');
+    e.preventDefault(); const form = e.currentTarget; const f = new FormData(form); const file=f.get('image');
     if (!file || !file.size) return;
     setBusy(true); const path = Date.now() + '-' + slug(file.name);
     const {error:uploadError} = await supabase.storage.from('vl-studio-gallery').upload(path,file,{upsert:false,contentType:file.type});
     if (uploadError) {setError(uploadError.message);setBusy(false);return;}
     const {error:rowError} = await supabase.from('gallery_items').insert({title:f.get('title') || null,alt_text:f.get('title') || 'Imagem do VL Studio',storage_path:path,published:true});
     if (rowError) setError(rowError.message);
-    setBusy(false);e.currentTarget.reset();load();
+    setBusy(false);form.reset();load();
   }
   if (!session) return <div className="admin-login"><a href="/" className="back-home">← Voltar ao site</a><div className="login-card"><span className="brand-mark">VL</span><span className="section-kicker">PAINEL ADMINISTRATIVO</span><h1>Acesso do<br/><em>studio.</em></h1><form onSubmit={login}><label>E-mail<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Senha<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error && <p className="form-error">{error}</p>}<button className="button button-dark submit-button" disabled={busy}>{busy?'Entrando...':'Entrar no painel'} ↗</button></form><p className="form-hint">Acesso restrito à equipe autorizada.</p></div></div>;
   if (!profile) return <div className="admin-login"><div className="login-card"><span className="section-kicker">VERIFICANDO ACESSO</span><h2>Um instante...</h2>{error && <p className="form-error">{error}</p>}</div></div>;
