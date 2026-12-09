@@ -25,9 +25,10 @@ Crie um site separado para este cliente, conectando o repositório `v38118337-gi
 - Base directory: `clientes/vl-studio`
 - Build command: `npm run build`
 - Publish directory: `dist`
+- Configuration file path: `clientes/vl-studio/netlify.toml` (para não usar o arquivo de configuração da Izaine na raiz)
 - Variáveis: `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (o projeto já possui fallback público no cliente; nunca adicione service_role/secret key).
 
-O arquivo `netlify.toml` desta pasta contém o comando e as regras de rota do painel. Não altere o `netlify.toml` da raiz, que pertence ao site Izaine.
+O arquivo `netlify.toml` desta pasta contém o comando e as regras de rota do painel. Ao configurar o site, selecione este caminho como arquivo de configuração. Não altere o `netlify.toml` da raiz, que pertence ao site Izaine.
 
 ## Segurança e operação
 
