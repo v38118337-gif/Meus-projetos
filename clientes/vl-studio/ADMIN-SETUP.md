@@ -35,5 +35,5 @@ O arquivo `netlify.toml` desta pasta contém o comando e as regras de rota do pa
 - O Storage usa o bucket público `vl-studio-gallery` apenas para leitura pública; upload, alteração e exclusão exigem perfil de gerente/owner.
 - Os pedidos públicos passam pela função `create_public_booking`, que valida serviço, profissional, expediente, fechamento e conflito de horário e grava o pedido como `pending`.
 - Não existe conta administrativa pré-criada; o passo acima é obrigatório antes de entrar no painel.
-- Cadastre primeiro serviços, profissionais e associações de serviços. Depois configure os horários comerciais no Supabase em `business_hours`; o formulário público libera horários conforme essa tabela.
+- Cadastre primeiro serviços e profissionais, vinculando os serviços que cada profissional realiza. Depois configure os horários na aba **Horários** do painel; o formulário público libera opções conforme essa tabela.
 - Confirme preços, telefone, horários e dados comerciais com a responsável antes de divulgar.
