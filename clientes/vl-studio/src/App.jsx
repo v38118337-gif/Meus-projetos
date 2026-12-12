@@ -67,7 +67,7 @@ function PublicSite() {
             <div className="hero-note"><span className="note-line"></span><span>ATENDIMENTO COM CUIDADO<br/>E ATENÇÃO A CADA DETALHE</span></div>
           </div>
           <div className="hero-visual">
-            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85" alt="Ambiente de salão de beleza elegante" />
+            <div className="hero-photo-placeholder" role="img" aria-label="Lugar reservado para a foto"><span>Lugar da foto</span></div>
             <div className="hero-stamp"><span>VL</span><small>BELEZA<br/>ESSENCIAL</small></div>
             <div className="image-caption">UM TEMPO PARA VOCÊ <span>✳</span></div>
           </div>
