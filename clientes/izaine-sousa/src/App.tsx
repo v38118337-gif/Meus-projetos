@@ -13,11 +13,13 @@ import Agendamento from './components/Agendamento'
 import Footer from './components/Footer'
 import AdminLogin from './components/admin/AdminLogin'
 import Painel from './components/admin/Painel'
+import { obterTexto, obterParagrafos, type ConteudoSite } from './lib/siteContent'
 
 export default function App() {
   const [telaAdmin, setTelaAdmin] = useState(false)
   const [sessaoAdmin, setSessaoAdmin] = useState(isAdmin())
   const { config } = useConfiguracoes()
+  const conteudo = config.conteudo_site as ConteudoSite | undefined
 
   if (telaAdmin && sessaoAdmin) {
     return (
@@ -38,16 +40,16 @@ export default function App() {
         whatsapp={config.whatsapp?.numero}
       />
       <main>
-        <Hero slogan={config.slogan} />
-        <Sobre />
-        <Servicos />
-        <Galeria />
-        <Regras regras={config.regras_atendimento} />
-        <Depoimentos />
-        <Localizacao config={config} />
-        <Agendamento />
+        <Hero slogan={config.slogan} conteudo={conteudo} />
+        <Sobre conteudo={conteudo} />
+        <Servicos conteudo={conteudo} />
+        <Galeria conteudo={conteudo} />
+        <Regras regras={config.regras_atendimento} conteudo={conteudo} />
+        <Depoimentos conteudo={conteudo} />
+        <Localizacao config={config} conteudo={conteudo} />
+        <Agendamento conteudo={conteudo} />
       </main>
-      <Footer config={config} />
+      <Footer config={config} conteudo={conteudo} />
       {telaAdmin && !sessaoAdmin && (
         <AdminLogin
           onFechar={() => setTelaAdmin(false)}
