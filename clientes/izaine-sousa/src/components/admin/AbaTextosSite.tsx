@@ -23,6 +23,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [sucesso, setSucesso] = useState(false)
+  const [camposAlterados, setCamposAlterados] = useState<Record<string, Record<string, string | string[]>>>({})
 
   // O painel carrega as configurações de forma assíncrona. Sincroniza o
   // rascunho quando os dados reais chegam, sem apagar edições em andamento.
@@ -35,20 +36,49 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
       ...atual,
       [secaoAtiva]: { ...atual[secaoAtiva], [campo]: valor },
     }))
+    setCamposAlterados((atual) => ({ ...atual, [secaoAtiva]: { ...atual[secaoAtiva], [campo]: valor } }))
     setSucesso(false)
   }
 
   async function salvar() {
+    const alterados = camposAlterados[secaoAtiva] ?? {}
+    if (Object.keys(alterados).length === 0) {
+      setSucesso(true)
+      return
+    }
     setSalvando(true)
     setErro(null)
     setSucesso(false)
     try {
+      // Lê o JSON atual para preservar textos de outras seções e campos
+      // que não foram tocados nesta edição.
+      const { data: existente, error: erroLeitura } = await supabase
+        .from('configuracoes')
+        .select('valor')
+        .eq('chave', 'conteudo_site')
+        .maybeSingle()
+      if (erroLeitura) throw erroLeitura
+      const conteudoSalvo = existente?.valor && typeof existente.valor === 'object'
+        ? existente.valor as ConteudoSite
+        : {}
+      const atualizado: ConteudoSite = {
+        ...conteudoSalvo,
+        [secaoAtiva]: {
+          ...(conteudoSalvo[secaoAtiva] ?? {}),
+          ...alterados,
+        },
+      }
       const { error } = await supabase.from('configuracoes').upsert({
         chave: 'conteudo_site',
-        valor: rascunho,
-      }, { onConflict: 'chave' })
+        valor: atualizado,
+      })
       if (error) throw error
       await onRecarregar()
+      setCamposAlterados((atual) => {
+        const copia = { ...atual }
+        delete copia[secaoAtiva]
+        return copia
+      })
       setSucesso(true)
     } catch {
       setErro('Não foi possível salvar os textos. Verifique a conexão e as permissões do painel.')
