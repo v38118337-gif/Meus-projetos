@@ -9,7 +9,7 @@ export default function Footer({ config, conteudo }: Props) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <div><span className="logo logo-footer">Izaine <span>Sousa</span></span><p className="footer-frase">{obterTexto(conteudo, 'rodape', 'frase', config.slogan ?? 'Realce a sua Beleza Natural')}</p></div>
+        <div><span className="logo logo-footer">{obterTexto(conteudo, 'rodape', 'nomeMarca', 'Izaine Sousa')}</span><p className="footer-frase">{obterTexto(conteudo, 'rodape', 'frase', config.slogan ?? 'Realce a sua Beleza Natural')}</p></div>
         <div className="footer-info">{endereco && <p>{endereco.rua}, {endereco.bairro} — {endereco.cidade}</p>}{instagram && <p>Instagram: {instagram}</p>}</div>
       </div>
       <div className="footer-copy"><div className="container"><p>{direitos}</p></div></div>
