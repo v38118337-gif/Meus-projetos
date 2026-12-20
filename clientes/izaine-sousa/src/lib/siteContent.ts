@@ -87,6 +87,7 @@ export const CAMPOS_TEXTO: Record<string, { chave: string; nome: string; tipo: '
     { chave: 'botao', nome: 'Texto do botão de confirmação', tipo: 'texto' },
   ],
   rodape: [
+    { chave: 'nomeMarca', nome: 'Nome exibido na marca do cabeçalho e rodapé', tipo: 'texto' },
     { chave: 'frase', nome: 'Frase abaixo do nome', tipo: 'texto' },
     { chave: 'direitos', nome: 'Texto de direitos autorais (use {ano} para o ano atual)', tipo: 'texto' },
   ],
@@ -163,6 +164,7 @@ export const CONTEUDO_PADRAO: ConteudoSite = {
     botao: 'Confirmar reserva',
   },
   rodape: {
+    nomeMarca: 'Izaine Sousa',
     frase: 'Realce a sua Beleza Natural',
     direitos: '© {ano} Izaine Sousa. Todos os direitos reservados.',
   },
