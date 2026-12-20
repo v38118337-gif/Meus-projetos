@@ -38,6 +38,7 @@ export default function App() {
       <Header
         onAreaAdmin={() => setTelaAdmin(true)}
         whatsapp={config.whatsapp?.numero}
+        conteudo={conteudo}
       />
       <main>
         <Hero slogan={config.slogan} conteudo={conteudo} />
