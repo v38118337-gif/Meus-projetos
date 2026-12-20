@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { CAMPOS_TEXTO, CONTEUDO_PADRAO, SECOES_TEXTO, type ConteudoSite } from '../../lib/siteContent'
 
@@ -24,6 +24,12 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
   const [erro, setErro] = useState<string | null>(null)
   const [sucesso, setSucesso] = useState(false)
 
+  // O painel carrega as configurações de forma assíncrona. Sincroniza o
+  // rascunho quando os dados reais chegam, sem apagar edições em andamento.
+  useEffect(() => {
+    setRascunho(normalizar(conteudoAtual))
+  }, [conteudoAtual])
+
   function alterar(campo: string, valor: string | string[]) {
     setRascunho((atual) => ({
       ...atual,
@@ -36,17 +42,19 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
     setSalvando(true)
     setErro(null)
     setSucesso(false)
-    const { error } = await supabase.from('configuracoes').upsert({
-      chave: 'conteudo_site',
-      valor: rascunho,
-    })
-    setSalvando(false)
-    if (error) {
+    try {
+      const { error } = await supabase.from('configuracoes').upsert({
+        chave: 'conteudo_site',
+        valor: rascunho,
+      }, { onConflict: 'chave' })
+      if (error) throw error
+      await onRecarregar()
+      setSucesso(true)
+    } catch {
       setErro('Não foi possível salvar os textos. Verifique a conexão e as permissões do painel.')
-      return
+    } finally {
+      setSalvando(false)
     }
-    await onRecarregar()
-    setSucesso(true)
   }
 
   const campos = CAMPOS_TEXTO[secaoAtiva] ?? []
@@ -107,7 +115,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
                       className="btn btn-outline-dark btn-pequeno"
                       onClick={() => alterar(campo.chave, [...(Array.isArray(valor) ? valor : []), ''])}
                     >
-                      Adicionar parágrafo
+                      + Adicionar parágrafo
                     </button>
                   </div>
                 ) : (
