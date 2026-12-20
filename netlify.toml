@@ -1,11 +1,10 @@
-# Deploy do site da Izaine Sousa (monorepo multi-clientes).
-# O build roda dentro da pasta do cliente; a raiz do repositório não é publicada.
+# Build do site Izaine Sousa a partir da raiz do monorepo.
+# O package.json, package-lock.json, tsconfig.json e vite.config.ts ficam na raiz.
 [build]
-  base = "clientes/izaine-sousa"
+  base = "."
   command = "npm run build"
-  publish = "dist"
+  publish = "clientes/izaine-sousa/dist"
 
-# SPA: o painel administrativo usa rotas de cliente, sempre servir o index.html.
 [[redirects]]
   from = "/*"
   to = "/index.html"
