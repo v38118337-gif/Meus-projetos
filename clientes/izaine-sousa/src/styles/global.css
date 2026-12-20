@@ -230,3 +230,111 @@ button {
     padding: 64px 0;
   }
 }
+
+
+/* Editor simples de textos do painel administrativo */
+.editor-textos-site {
+  width: 100%;
+  padding: 28px 0 48px;
+}
+.editor-textos-site > .painel-titulo {
+  color: var(--navy-900);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+.editor-textos-ajuda {
+  color: var(--text-light);
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+}
+.editor-textos-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.editor-textos-secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-textos-secoes button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 13px 15px;
+  text-align: left;
+  color: var(--navy-900);
+  background: var(--white);
+  border: 1px solid var(--navy-100);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.editor-textos-secoes button:hover,
+.editor-textos-secoes button.editor-secao-ativa {
+  border-color: var(--gold-500);
+  background: var(--navy-50);
+}
+.editor-textos-secoes button span {
+  font-weight: 600;
+}
+.editor-textos-secoes button small {
+  color: var(--text-light);
+  font-size: 0.78rem;
+}
+.editor-textos-campos {
+  min-width: 0;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--navy-100);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.editor-textos-campos h3 {
+  color: var(--navy-900);
+  font-size: 1.55rem;
+  margin-bottom: 6px;
+}
+.editor-texto-campo {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--navy-50);
+}
+.editor-texto-campo > label {
+  font-weight: 600;
+}
+.editor-paragrafos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.editor-paragrafo {
+  padding: 14px;
+  border: 1px solid var(--navy-100);
+  border-radius: var(--radius);
+  background: var(--off-white);
+}
+.editor-paragrafo > label {
+  display: block;
+  margin-bottom: 6px;
+}
+.editor-paragrafo textarea {
+  margin-bottom: 8px;
+}
+.btn-pequeno {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+@media (max-width: 760px) {
+  .editor-textos-layout {
+    grid-template-columns: 1fr;
+  }
+  .editor-textos-secoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-textos-campos {
+    padding: 17px;
+  }
+}
