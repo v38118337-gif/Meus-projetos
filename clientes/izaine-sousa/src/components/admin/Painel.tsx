@@ -11,8 +11,9 @@ import {
 import AbaAgenda from './AbaAgenda'
 import AbaServicos from './AbaServicos'
 import AbaConteudo from './AbaConteudo'
+import AbaTextosSite from './AbaTextosSite'
 
-type Aba = 'agenda' | 'servicos' | 'conteudo'
+type Aba = 'agenda' | 'servicos' | 'conteudo' | 'textos'
 
 interface Props {
   onSair: () => void
@@ -107,6 +108,12 @@ export default function Painel({ onSair }: Props) {
           >
             Conteúdo e regras
           </button>
+          <button
+            className={`aba-botao ${aba === 'textos' ? 'aba-ativa' : ''}`}
+            onClick={() => setAba('textos')}
+          >
+            Editar textos do site
+          </button>
           <button className="aba-botao" onClick={onSair}>
             Sair
           </button>
@@ -131,6 +138,9 @@ export default function Painel({ onSair }: Props) {
         )}
         {aba === 'servicos' && (
           <AbaServicos servicos={servicos} onRecarregar={carregarTudo} />
+        )}
+        {aba === 'textos' && (
+          <AbaTextosSite conteudoAtual={config.conteudo_site} onRecarregar={carregarTudo} />
         )}
         {aba === 'conteudo' && (
           <AbaConteudo
