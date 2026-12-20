@@ -185,5 +185,5 @@ export function obterParagrafos(
   padrao: string[],
 ): string[] {
   const valor = conteudo?.[secao]?.[campo]
-  return Array.isArray(valor) ? valor.filter((item): item is string => typeof item === 'string') : padrao
+  return Array.isArray(valor) ? valor.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : padrao
 }
