@@ -13,7 +13,7 @@ import Agendamento from './components/Agendamento'
 import Footer from './components/Footer'
 import AdminLogin from './components/admin/AdminLogin'
 import Painel from './components/admin/Painel'
-import { obterTexto, obterParagrafos, type ConteudoSite } from './lib/siteContent'
+import { type ConteudoSite } from './lib/siteContent'
 
 export default function App() {
   const [telaAdmin, setTelaAdmin] = useState(false)
