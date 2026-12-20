@@ -29,7 +29,7 @@ export default function Header({ onAreaAdmin, whatsapp, conteudo }: Props) {
     <header className={`header ${rolado ? 'header-solido' : ''}`}>
       <div className="container header-inner">
         <a href="#inicio" className="logo" onClick={() => setMenuAberto(false)}>
-          Izaine <span>Sousa</span>
+          {obterTexto(conteudo, 'rodape', 'nomeMarca', 'Izaine Sousa')}
         </a>
         <nav className={`nav ${menuAberto ? 'nav-aberta' : ''}`}>
           {links.map((link) => (
