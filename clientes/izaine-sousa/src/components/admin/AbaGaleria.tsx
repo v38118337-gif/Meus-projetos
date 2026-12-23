@@ -83,7 +83,7 @@ export default function AbaGaleria() {
 
       const proximaOrdem = fotos.reduce((maior, foto) => Math.max(maior, foto.ordem), -1) + 1
       const { error: erroBanco } = await supabase.from('galeria').insert(
-        enviados.map((foto, indice) => ({
+        enviados.map((foto) => ({
           url: foto.url,
           legenda: foto.legenda || null,
           ordem: proximaOrdem + indice,
