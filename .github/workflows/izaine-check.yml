@@ -1,0 +1,35 @@
+name: Verificação do site Izaine Sousa
+
+on:
+  push:
+    branches:
+      - organizacao/multi-clientes
+    paths:
+      - 'clientes/izaine-sousa/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - '.github/workflows/izaine-check.yml'
+  pull_request:
+    branches:
+      - organizacao/multi-clientes
+    paths:
+      - 'clientes/izaine-sousa/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
