@@ -11,10 +11,19 @@ export async function signIn(email: string, senha: string): Promise<string | nul
     })
     if (error) return 'E-mail ou senha incorretos.'
 
-    // Confirma que a conta tem papel de admin (checagem real vem do banco).
+    // Identifica a conta autenticada antes de consultar seu cadastro.
+    // Proprietários podem visualizar vários administradores pela política RLS;
+    // filtrar pelo próprio user_id evita que maybeSingle() encontre várias linhas.
+    const { data: usuarioAtual, error: erroUsuario } = await supabase.auth.getUser()
+    if (erroUsuario || !usuarioAtual.user) {
+      await supabase.auth.signOut()
+      return 'Não foi possível validar a sessão. Entre novamente.'
+    }
+
     const { data, error: erroAdmin } = await supabase
       .from('admin_users')
       .select('user_id')
+      .eq('user_id', usuarioAtual.user.id)
       .maybeSingle()
     if (erroAdmin || !data) {
       await supabase.auth.signOut()
