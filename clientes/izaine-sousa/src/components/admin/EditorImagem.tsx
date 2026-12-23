@@ -14,6 +14,7 @@ interface Props {
   salvando?: boolean
   onCancelar: () => void
   onConfirmar: (imagem: Blob) => Promise<void>
+  erroExterno?: string | null
 }
 
 const AJUSTES_INICIAIS: AjustesImagem = {
@@ -25,7 +26,7 @@ const AJUSTES_INICIAIS: AjustesImagem = {
   y: 0,
 }
 
-export default function EditorImagem({ arquivo, salvando = false, onCancelar, onConfirmar }: Props) {
+export default function EditorImagem({ arquivo, salvando = false, onCancelar, onConfirmar, erroExterno }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imagemRef = useRef<HTMLImageElement | null>(null)
   const arrastoRef = useRef<{ x: number; y: number; offsetX: number; offsetY: number } | null>(null)
@@ -170,7 +171,7 @@ export default function EditorImagem({ arquivo, salvando = false, onCancelar, on
         </header>
 
         <div className="editor-imagem-previa">
-          {erro && <p className="alerta alerta-erro">{erro}</p>}
+          {(erroExterno || erro) && <p className="alerta alerta-erro">{erroExterno || erro}</p>}
           <canvas
             ref={canvasRef}
             className="editor-imagem-canvas"
