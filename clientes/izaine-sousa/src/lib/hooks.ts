@@ -10,12 +10,13 @@ export function useServicos() {
 
   useEffect(() => {
     try {
-      supabase
-        .from('servicos')
-        .select('*')
-        .eq('ativo', true)
-        .order('ordem')
-        .then(({ data, error }) => {
+      void Promise.resolve(
+        supabase
+          .from('servicos')
+          .select('*')
+          .eq('ativo', true)
+          .order('ordem')
+      ).then(({ data, error }) => {
           if (error) setErro('Não foi possível carregar os serviços.')
           else setServicos((data ?? []) as Servico[])
           setCarregando(false)
@@ -39,10 +40,11 @@ export function useConfiguracoes() {
 
   useEffect(() => {
     try {
-      supabase
-        .from('configuracoes')
-        .select('chave, valor')
-        .then(({ data, error }) => {
+      void Promise.resolve(
+        supabase
+          .from('configuracoes')
+          .select('chave, valor')
+      ).then(({ data, error }) => {
           if (!error && data) {
             const obj: Configuracoes = {}
             for (const linha of data) obj[linha.chave] = linha.valor
@@ -64,11 +66,12 @@ export function useHorarios() {
 
   useEffect(() => {
     try {
-      supabase
-        .from('horarios_funcionamento')
-        .select('*')
-        .order('dia_semana')
-        .then(({ data }) => {
+      void Promise.resolve(
+        supabase
+          .from('horarios_funcionamento')
+          .select('*')
+          .order('dia_semana')
+      ).then(({ data }) => {
           if (data) setHorarios(data as HorarioFuncionamento[])
         })
         .catch(() => {})
