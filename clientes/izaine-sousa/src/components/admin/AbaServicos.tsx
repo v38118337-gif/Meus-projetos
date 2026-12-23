@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import { supabase } from '../../lib/supabase'
 import {
   BUCKET_IMAGENS_SERVICOS,
@@ -89,7 +89,7 @@ export default function AbaServicos({ servicos, onRecarregar }: Props) {
     inputFotoRef.current?.click()
   }
 
-  function selecionarArquivo(evento: React.ChangeEvent<HTMLInputElement>) {
+  function selecionarArquivo(evento: ChangeEvent<HTMLInputElement>) {
     const arquivo = evento.target.files?.[0]
     evento.target.value = ''
     if (!arquivo || !servicoFotoAlvo) return
@@ -366,6 +366,7 @@ export default function AbaServicos({ servicos, onRecarregar }: Props) {
           salvando={salvandoFoto}
           onCancelar={cancelarEditor}
           onConfirmar={aplicarFotoEditada}
+          erroExterno={erroFoto}
         />
       )}
     </section>
