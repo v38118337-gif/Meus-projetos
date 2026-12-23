@@ -1,38 +1,39 @@
 :root {
-  --navy-950: #0a1628;
-  --navy-900: #0e1f3a;
-  --navy-800: #142a4d;
-  --navy-700: #1c3a66;
-  --navy-600: #27507f;
-  --navy-500: #3a6a9e;
-  --navy-300: #7ba0c4;
-  --navy-100: #dbe7f3;
-  --navy-50: #eef4fa;
+  /* Paleta recuperada do design original */
+  --navy-950: #1a1a2e;
+  --navy-900: #2c2c2c;
+  --navy-800: #3d2b4d;
+  --navy-700: #72513f;
+  --navy-600: #a87350;
+  --navy-500: #c9916e;
+  --navy-300: #e8c9b4;
+  --navy-100: #eadfd7;
+  --navy-50: #f3ede8;
 
-  --gold-500: #b8946a;
-  --gold-400: #c9a97e;
-  --gold-200: #e6d3b8;
+  --gold-500: #c9916e;
+  --gold-400: #d4a574;
+  --gold-200: #e8c9b4;
 
   --white: #ffffff;
-  --off-white: #f7f9fb;
-  --text: #1e2a3a;
-  --text-light: #5a6b80;
+  --off-white: #faf8f6;
+  --text: #333333;
+  --text-light: #777777;
   --text-on-dark: rgba(255, 255, 255, 0.82);
 
   --success: #2e7d4f;
   --warning: #b7791f;
   --error: #c0392b;
 
-  --font-heading: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Jost', 'Segoe UI', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', 'Segoe UI', sans-serif;
 
-  --radius: 10px;
-  --radius-lg: 18px;
-  --shadow: 0 4px 18px rgba(10, 22, 40, 0.08);
-  --shadow-lg: 0 12px 36px rgba(10, 22, 40, 0.14);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
   --transition: all 0.25s ease;
 
-  --container: 1120px;
+  --container: 1200px;
   --space: 8px;
 }
 
@@ -49,10 +50,10 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text);
-  background: var(--white);
-  line-height: 1.6;
+  background: var(--off-white);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -88,7 +89,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 30px;
+  padding: 12px 28px;
   border: none;
   border-radius: 50px;
   font-size: 0.95rem;
@@ -137,7 +138,7 @@ button {
 }
 
 .section {
-  padding: 88px 0;
+  padding: 100px 0;
 }
 
 .section-alt {
