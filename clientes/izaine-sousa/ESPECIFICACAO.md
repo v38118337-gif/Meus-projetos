@@ -174,3 +174,30 @@ Adotar arquitetura moderna e sustentável compatível com Netlify + Supabase. A 
 - Se um dado estiver pendente, centralizar em configuração editável e sinalizar como “a confirmar”; não publicar placeholder enganoso.
 - Trabalhar em etapas pequenas, verificar cada etapa com testes e explicar bloqueios reais. Não dizer que algo foi concluído sem executar e verificar.
 - Entregar código executável, não apenas mockup, telas estáticas ou pseudocódigo.
+
+
+---
+
+## 12. Atualização de implementação — dezembro de 2026
+
+### Aplicação e estilos
+
+A aplicação React é inicializada por `src/main.tsx`. Esse ponto de entrada deve importar os três arquivos de estilo, nesta ordem:
+
+1. `src/styles/global.css` — variáveis, estilos básicos e componentes compartilhados.
+2. `src/styles/site.css` — apresentação do site público.
+3. `src/styles/admin.css` — apresentação do painel administrativo.
+
+A ausência dos imports de `site.css` e `admin.css` faz com que o conteúdo seja renderizado sem os estilos específicos das telas. Existe um teste de regressão em `tests/estilos-entrypoint.test.mjs` para impedir que esses imports sejam removidos acidentalmente.
+
+### Gerenciamento de fotos dos serviços
+
+A implementação do painel de serviços contempla adicionar, substituir, editar e remover imagens usando o bucket `izaine-galeria` do Supabase Storage. O editor oferece zoom, rotação, inclinação, reposicionamento, brilho, contraste, desfazer, refazer, restaurar e pré-visualização. O fluxo preserva a imagem original e atualiza os campos `imagem_url` e `imagem_original_url` do serviço.
+
+A exibição pública das fotos dos serviços está integrada aos cartões da seção Serviços. A galeria pública independente permanece separada desse fluxo.
+
+### Verificação e limitações
+
+Os testes automatizados e o build devem ser executados na raiz do repositório com `npm test` e `npm run build`. A aprovação desses comandos não comprova, por si só, o funcionamento end-to-end do login, upload e edição no navegador. Esses fluxos ainda exigem validação visual e funcional em ambiente local antes de qualquer publicação.
+
+Não executar migrations, alterar dados/políticas do Supabase ou publicar no Netlify sem revisão específica e autorização. A branch de trabalho é `organizacao/multi-clientes`; preservar `main`.
