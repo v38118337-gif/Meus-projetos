@@ -5,7 +5,7 @@
   z-index: 100;
   padding: 14px 0;
   transition: var(--transition);
-  background: linear-gradient(180deg, rgba(10, 22, 40, 0.55), transparent);
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.48), transparent);
 }
 
 .header-solido {
@@ -382,7 +382,7 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(10, 22, 40, 0.92);
+  background: rgba(26, 26, 46, 0.92);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -860,7 +860,7 @@
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: rgba(10, 22, 40, 0.7);
+  background: rgba(26, 26, 46, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -932,7 +932,7 @@
     align-items: stretch;
     padding: 90px 28px 28px;
     gap: 4px;
-    box-shadow: -8px 0 30px rgba(10, 22, 40, 0.15);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
     transition: right 0.3s ease;
   }
 
