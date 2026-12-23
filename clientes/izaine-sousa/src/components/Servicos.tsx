@@ -33,6 +33,11 @@ export default function Servicos({ conteudo }: Props) {
         <div className="servicos-grid">
           {visiveis.map((s) => (
             <article key={s.id} className="servico-card">
+              {s.imagem_url && (
+                <div className="servico-imagem">
+                  <img src={s.imagem_url} alt={`Foto de ${s.nome}`} loading="lazy" />
+                </div>
+              )}
               <span className="servico-categoria">{CATEGORIAS.find((c) => c.valor === s.categoria)?.rotulo}</span>
               <h3>{s.nome}</h3>
               {s.descricao && <p className="servico-desc">{s.descricao}</p>}
