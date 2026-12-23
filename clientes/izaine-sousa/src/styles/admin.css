@@ -394,7 +394,7 @@
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(7, 16, 29, 0.78);
+  background: rgba(26, 26, 46, 0.78);
 }
 
 .editor-imagem-modal {
@@ -443,7 +443,7 @@
   overflow: hidden;
   padding: 10px;
   border-radius: 12px;
-  background: #eef1f5;
+  background: #f3ede8;
 }
 
 .editor-imagem-canvas {
