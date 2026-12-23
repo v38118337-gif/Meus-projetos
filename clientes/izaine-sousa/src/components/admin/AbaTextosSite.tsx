@@ -28,8 +28,16 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
   // O painel carrega as configurações de forma assíncrona. Sincroniza o
   // rascunho quando os dados reais chegam, sem apagar edições em andamento.
   useEffect(() => {
-    setRascunho(normalizar(conteudoAtual))
-  }, [conteudoAtual])
+    // Atualiza os dados recebidos do painel, mas mantém no formulário
+    // qualquer campo que ainda tenha alterações não salvas.
+    setRascunho(() => {
+      const atualizado = normalizar(conteudoAtual)
+      for (const [secao, campos] of Object.entries(camposAlterados)) {
+        atualizado[secao] = { ...atualizado[secao], ...campos }
+      }
+      return atualizado
+    })
+  }, [conteudoAtual, camposAlterados])
 
   function alterar(campo: string, valor: string | string[]) {
     setRascunho((atual) => ({
