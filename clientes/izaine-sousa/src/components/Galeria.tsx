@@ -10,8 +10,25 @@ interface Props { conteudo?: ConteudoSite }
 export default function Galeria({ conteudo }: Props) {
   const { servicos, carregando } = useServicos()
   const [aba, setAba] = useState<AbaGaleria>('espaco')
+  const [fotosEspaco, setFotosEspaco] = useState<Foto[]>([])
+  const [carregandoEspaco, setCarregandoEspaco] = useState(true)
   const [ampliada, setAmpliada] = useState<Foto | null>(null)
 
+  useEffect(() => {
+    let ativo = true
+    supabase.from('galeria').select('id, url, legenda').eq('ativo', true).order('ordem')
+      .then(({ data }) => {
+        if (!ativo) return
+        setFotosEspaco((data ?? []).map((foto) => ({
+          id: foto.id,
+          url: foto.url,
+          legenda: foto.legenda || 'Espaço do estúdio',
+        })))
+        setCarregandoEspaco(false)
+      })
+      .catch(() => { if (ativo) setCarregandoEspaco(false) })
+    return () => { ativo = false }
+  }, [])
   const fotosServicos = useMemo(() => {
     const urls = new Set<string>()
     return servicos.reduce<Foto[]>((lista, servico) => {
@@ -46,8 +63,19 @@ export default function Galeria({ conteudo }: Props) {
           <button type="button" role="tab" aria-selected={aba === 'servicos'} className={aba === 'servicos' ? 'galeria-aba galeria-aba-ativa' : 'galeria-aba'} onClick={() => setAba('servicos')}>Serviços</button>
         </div>
 
-        {aba === 'espaco' && (
-          <p className="galeria-vazia">As fotos do espaço serão exibidas aqui em breve.</p>
+                {aba === 'espaco' && (
+          <>
+            {carregandoEspaco && <p className="carregando">Carregando fotos do espaço…</p>}
+            {!carregandoEspaco && fotosEspaco.length === 0 && <p className="galeria-vazia">As fotos do espaço estarão disponíveis em breve.</p>}
+            <div className="galeria-grid">
+              {fotosEspaco.map((foto) => (
+                <button key={foto.id} type="button" className="galeria-item" onClick={() => setAmpliada(foto)} aria-label={'Ampliar foto: ' + foto.legenda}>
+                  <img src={foto.url} alt={foto.legenda} loading="lazy" />
+                  <span className="galeria-legenda">{foto.legenda}</span>
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
         {aba === 'servicos' && (
