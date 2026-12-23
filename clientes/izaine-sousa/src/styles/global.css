@@ -106,7 +106,7 @@ button {
 .btn-primary:hover {
   background: var(--gold-400);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(184, 148, 106, 0.35);
+  box-shadow: 0 6px 18px rgba(201, 145, 110, 0.35);
 }
 
 .btn-outline {
@@ -204,7 +204,7 @@ button {
 .form-field textarea:focus {
   outline: none;
   border-color: var(--navy-500);
-  box-shadow: 0 0 0 3px rgba(58, 106, 158, 0.12);
+  box-shadow: 0 0 0 3px rgba(201, 145, 110, 0.15);
 }
 
 .alerta {
