@@ -19,6 +19,8 @@ export interface Servico {
   permite_manutencao: boolean
   ativo: boolean
   ordem: number
+  imagem_url: string | null
+  imagem_original_url: string | null
 }
 
 export interface HorarioFuncionamento {
