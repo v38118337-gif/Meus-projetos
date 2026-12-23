@@ -122,9 +122,9 @@
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(58, 106, 158, 0.35), transparent 60%),
-    radial-gradient(ellipse at 75% 80%, rgba(184, 148, 106, 0.18), transparent 55%),
-    linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 55%, var(--navy-900) 100%);
+    radial-gradient(ellipse at 30% 20%, rgba(201, 145, 110, 0.15), transparent 60%),
+    radial-gradient(ellipse at 75% 80%, rgba(201, 145, 110, 0.15), transparent 55%),
+    linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 30%, #3d2b4d 60%, #1a1a2e 100%);
   color: var(--white);
   padding: 120px 20px 80px;
 }
@@ -570,7 +570,7 @@
 /* ===== Agendamento ===== */
 .section-agendamento {
   background:
-    radial-gradient(ellipse at 20% 10%, rgba(58, 106, 158, 0.25), transparent 55%),
+    radial-gradient(ellipse at 20% 10%, rgba(201, 145, 110, 0.15), transparent 55%),
     linear-gradient(160deg, var(--navy-950), var(--navy-800));
   color: var(--white);
 }
