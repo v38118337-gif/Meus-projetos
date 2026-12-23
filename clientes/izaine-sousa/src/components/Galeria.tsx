@@ -26,8 +26,7 @@ export default function Galeria({ conteudo }: Props) {
           legenda: foto.legenda || 'Espaço do estúdio',
         })))
         setCarregandoEspaco(false)
-      })
-      .catch(() => { if (ativo) setCarregandoEspaco(false) })
+      }, () => { if (ativo) setCarregandoEspaco(false) })
     return () => { ativo = false }
   }, [])
   const fotosServicos = useMemo(() => {
