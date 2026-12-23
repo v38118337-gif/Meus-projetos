@@ -1,23 +1,23 @@
 :root {
   /* Paleta recuperada do design original */
-  --navy-950: #1a1a2e;
-  --navy-900: #2c2c2c;
-  --navy-800: #3d2b4d;
-  --navy-700: #72513f;
-  --navy-600: #a87350;
-  --navy-500: #c9916e;
-  --navy-300: #e8c9b4;
-  --navy-100: #eadfd7;
-  --navy-50: #f3ede8;
+  --navy-950: #10224f;
+  --navy-900: #11285f;
+  --navy-800: #1c376d;
+  --navy-700: #40567b;
+  --navy-600: #657894;
+  --navy-500: #8fa0b7;
+  --navy-300: #cbd5e2;
+  --navy-100: #e5ebf2;
+  --navy-50: #f7f9fb;
 
-  --gold-500: #c9916e;
-  --gold-400: #d4a574;
-  --gold-200: #e8c9b4;
+  --gold-500: #b8946a;
+  --gold-400: #c7a77d;
+  --gold-200: #e5d8c5;
 
   --white: #ffffff;
-  --off-white: #faf8f6;
-  --text: #333333;
-  --text-light: #777777;
+  --off-white: #f7f9fb;
+  --text: #2c3748;
+  --text-light: #68778d;
   --text-on-dark: rgba(255, 255, 255, 0.82);
 
   --success: #2e7d4f;
@@ -27,10 +27,10 @@
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Poppins', 'Segoe UI', sans-serif;
 
-  --radius: 12px;
-  --radius-lg: 20px;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 4px 24px rgba(17, 40, 95, 0.08);
+  --shadow-lg: 0 12px 36px rgba(17, 40, 95, 0.12);
   --transition: all 0.25s ease;
 
   --container: 1200px;
