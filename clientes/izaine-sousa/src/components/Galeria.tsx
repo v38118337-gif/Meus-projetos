@@ -1,21 +1,33 @@
-import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { useEffect, useMemo, useState } from 'react'
+import { useServicos } from '../lib/hooks'
 import { obterTexto, type ConteudoSite } from '../lib/siteContent'
 
-interface Foto { id: string; url: string; legenda: string | null }
+type AbaGaleria = 'espaco' | 'servicos'
+interface Foto { id: string; url: string; legenda: string }
+
 interface Props { conteudo?: ConteudoSite }
 
 export default function Galeria({ conteudo }: Props) {
-  const [fotos, setFotos] = useState<Foto[]>([])
-  const [carregando, setCarregando] = useState(true)
+  const { servicos, carregando } = useServicos()
+  const [aba, setAba] = useState<AbaGaleria>('espaco')
   const [ampliada, setAmpliada] = useState<Foto | null>(null)
 
+  const fotosServicos = useMemo(() => {
+    const urls = new Set<string>()
+    return servicos.reduce<Foto[]>((lista, servico) => {
+      const url = servico.imagem_url
+      if (url && !urls.has(url)) {
+        urls.add(url)
+        lista.push({ id: servico.id, url, legenda: servico.nome })
+      }
+      return lista
+    }, [])
+  }, [servicos])
+
   useEffect(() => {
-    supabase.from('galeria').select('id, url, legenda').eq('ativo', true).order('ordem')
-      .then(({ data }) => { if (data) setFotos(data as Foto[]); setCarregando(false) })
-  }, [])
-  useEffect(() => {
-    const aoTeclar = (e: KeyboardEvent) => { if (e.key === 'Escape') setAmpliada(null) }
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAmpliada(null)
+    }
     window.addEventListener('keydown', aoTeclar)
     return () => window.removeEventListener('keydown', aoTeclar)
   }, [])
@@ -28,13 +40,38 @@ export default function Galeria({ conteudo }: Props) {
           <h2 className="section-title">{obterTexto(conteudo, 'galeria', 'titulo', 'Trabalhos e espaço')}</h2>
           <p className="section-desc">{obterTexto(conteudo, 'galeria', 'descricao', 'Um pouco do nosso estúdio e dos resultados do nosso trabalho.')}</p>
         </div>
-        {carregando && <p className="carregando">Carregando galeria…</p>}
-        {!carregando && fotos.length === 0 && <p className="galeria-vazia">{obterTexto(conteudo, 'galeria', 'vazia', 'As fotos estarão disponíveis em breve.')}</p>}
-        <div className="galeria-grid">
-          {fotos.map((f) => <button key={f.id} className="galeria-item" onClick={() => setAmpliada(f)} aria-label={f.legenda ?? 'Ampliar foto'}><img src={f.url} alt={f.legenda ?? 'Foto do estúdio'} loading="lazy" /></button>)}
+
+        <div className="galeria-abas" role="tablist" aria-label="Categorias da galeria">
+          <button type="button" role="tab" aria-selected={aba === 'espaco'} className={aba === 'espaco' ? 'galeria-aba galeria-aba-ativa' : 'galeria-aba'} onClick={() => setAba('espaco')}>Espaço</button>
+          <button type="button" role="tab" aria-selected={aba === 'servicos'} className={aba === 'servicos' ? 'galeria-aba galeria-aba-ativa' : 'galeria-aba'} onClick={() => setAba('servicos')}>Serviços</button>
         </div>
+
+        {aba === 'espaco' && (
+          <p className="galeria-vazia">As fotos do espaço serão exibidas aqui em breve.</p>
+        )}
+
+        {aba === 'servicos' && (
+          <>
+            {carregando && <p className="carregando">Carregando fotos dos serviços…</p>}
+            {!carregando && fotosServicos.length === 0 && <p className="galeria-vazia">As fotos dos serviços estarão disponíveis em breve.</p>}
+            <div className="galeria-grid">
+              {fotosServicos.map((foto) => (
+                <button key={foto.id} type="button" className="galeria-item" onClick={() => setAmpliada(foto)} aria-label={`Ampliar foto: ${foto.legenda}`}>
+                  <img src={foto.url} alt={foto.legenda} loading="lazy" />
+                  <span className="galeria-legenda">{foto.legenda}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </div>
-      {ampliada && <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setAmpliada(null)}><img src={ampliada.url} alt={ampliada.legenda ?? 'Foto ampliada'} />{ampliada.legenda && <p>{ampliada.legenda}</p>}</div>}
+      {ampliada && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={ampliada.legenda} onClick={() => setAmpliada(null)}>
+          <button type="button" className="lightbox-fechar" aria-label="Fechar imagem" onClick={() => setAmpliada(null)}>×</button>
+          <img src={ampliada.url} alt={ampliada.legenda} />
+          <p>{ampliada.legenda}</p>
+        </div>
+      )}
     </section>
   )
 }
