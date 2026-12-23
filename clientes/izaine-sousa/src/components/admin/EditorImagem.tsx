@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 interface AjustesImagem {
   zoom: number
@@ -109,7 +109,7 @@ export default function EditorImagem({ arquivo, salvando = false, onCancelar, on
     registrarAjuste(AJUSTES_INICIAIS)
   }
 
-  function iniciarArrasto(evento: React.PointerEvent<HTMLCanvasElement>) {
+  function iniciarArrasto(evento: PointerEvent<HTMLCanvasElement>) {
     if (salvando) return
     evento.currentTarget.setPointerCapture(evento.pointerId)
     arrastoRef.current = {
@@ -120,7 +120,7 @@ export default function EditorImagem({ arquivo, salvando = false, onCancelar, on
     }
   }
 
-  function moverImagem(evento: React.PointerEvent<HTMLCanvasElement>) {
+  function moverImagem(evento: PointerEvent<HTMLCanvasElement>) {
     const inicio = arrastoRef.current
     const canvas = canvasRef.current
     if (!inicio || !canvas) return
@@ -198,8 +198,8 @@ export default function EditorImagem({ arquivo, salvando = false, onCancelar, on
             <input type="range" min="-180" max="180" step="1" value={ajustes.rotacao} onChange={(e) => alterar('rotacao', Number(e.target.value))} disabled={salvando} />
           </label>
           <div className="editor-imagem-rotacoes">
-            <button type="button" className="btn btn-outline-dark btn-pequeno" onClick={() => alterar('rotacao', (ajustes.rotacao - 90 + 360) % 360)} disabled={salvando}>↶ 90°</button>
-            <button type="button" className="btn btn-outline-dark btn-pequeno" onClick={() => alterar('rotacao', (ajustes.rotacao + 90) % 360)} disabled={salvando}>↷ 90°</button>
+            <button type="button" className="btn btn-outline-dark btn-pequeno" onClick={() => alterar('rotacao', ((ajustes.rotacao - 90 + 180 + 360) % 360) - 180)} disabled={salvando}>↶ 90°</button>
+            <button type="button" className="btn btn-outline-dark btn-pequeno" onClick={() => alterar('rotacao', ((ajustes.rotacao + 90 + 180 + 360) % 360) - 180)} disabled={salvando}>↷ 90°</button>
           </div>
           <label>
             Brilho <strong>{ajustes.brilho}%</strong>
