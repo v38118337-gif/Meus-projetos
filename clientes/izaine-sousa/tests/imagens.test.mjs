@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   BUCKET_IMAGENS_SERVICOS,
+  criarCaminhoImagemGaleria,
   extrairCaminhoStorage,
   validarArquivoImagem,
 } from '../src/lib/imagens.ts'
