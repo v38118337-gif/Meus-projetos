@@ -11,8 +11,9 @@ import AbaAgenda from './AbaAgenda'
 import AbaServicos from './AbaServicos'
 import AbaConteudo from './AbaConteudo'
 import AbaTextosSite from './AbaTextosSite'
+import AbaGaleria from './AbaGaleria'
 
-type Aba = 'agenda' | 'servicos' | 'conteudo' | 'textos'
+type Aba = 'agenda' | 'servicos' | 'galeria' | 'conteudo' | 'textos'
 
 interface Props {
   onSair: () => void
@@ -102,6 +103,12 @@ export default function Painel({ onSair }: Props) {
             Serviços e preços
           </button>
           <button
+            className={`aba-botao ${aba === 'galeria' ? 'aba-ativa' : ''}`}
+            onClick={() => setAba('galeria')}
+          >
+            Fotos do espaço
+          </button>
+          <button
             className={`aba-botao ${aba === 'conteudo' ? 'aba-ativa' : ''}`}
             onClick={() => setAba('conteudo')}
           >
@@ -138,6 +145,7 @@ export default function Painel({ onSair }: Props) {
         {aba === 'servicos' && (
           <AbaServicos servicos={servicos} onRecarregar={carregarTudo} />
         )}
+        {aba === 'galeria' && <AbaGaleria />}
         {aba === 'textos' && (
           <AbaTextosSite conteudoAtual={config.conteudo_site} onRecarregar={carregarTudo} />
         )}
