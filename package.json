@@ -1,12 +1,11 @@
 {
-  "name": "izaine-sousa-site",
+  "name": "meus-projetos",
   "private": true,
-  "version": "0.1.0",
-  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test clientes/izaine-sousa/tests/*.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
