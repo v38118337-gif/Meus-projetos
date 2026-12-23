@@ -5,7 +5,7 @@
   z-index: 100;
   padding: 14px 0;
   transition: var(--transition);
-  background: linear-gradient(180deg, rgba(26, 26, 46, 0.48), transparent);
+  background: linear-gradient(180deg, rgba(17, 40, 95, 0.42), transparent);
 }
 
 .header-solido {
@@ -122,9 +122,9 @@
   justify-content: center;
   text-align: center;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(201, 145, 110, 0.15), transparent 60%),
-    radial-gradient(ellipse at 75% 80%, rgba(201, 145, 110, 0.15), transparent 55%),
-    linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 30%, #3d2b4d 60%, #1a1a2e 100%);
+    radial-gradient(ellipse at 30% 20%, rgba(184, 148, 106, 0.15), transparent 60%),
+    radial-gradient(ellipse at 75% 80%, rgba(184, 148, 106, 0.15), transparent 55%),
+    linear-gradient(135deg, #10224f 0%, #15336d 38%, #1b3b78 68%, #11285f 100%);
   color: var(--white);
   padding: 120px 20px 80px;
 }
@@ -382,7 +382,7 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(26, 26, 46, 0.92);
+  background: rgba(11, 27, 65, 0.94);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -570,7 +570,7 @@
 /* ===== Agendamento ===== */
 .section-agendamento {
   background:
-    radial-gradient(ellipse at 20% 10%, rgba(201, 145, 110, 0.15), transparent 55%),
+    radial-gradient(ellipse at 20% 10%, rgba(184, 148, 106, 0.15), transparent 55%),
     linear-gradient(160deg, var(--navy-950), var(--navy-800));
   color: var(--white);
 }
@@ -860,7 +860,7 @@
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: rgba(26, 26, 46, 0.7);
+  background: rgba(11, 27, 65, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
