@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useServicos } from '../lib/hooks'
+import { supabase } from '../lib/supabase'
 import { obterTexto, type ConteudoSite } from '../lib/siteContent'
 
 type AbaGaleria = 'espaco' | 'servicos'
@@ -63,7 +64,7 @@ export default function Galeria({ conteudo }: Props) {
           <button type="button" role="tab" aria-selected={aba === 'servicos'} className={aba === 'servicos' ? 'galeria-aba galeria-aba-ativa' : 'galeria-aba'} onClick={() => setAba('servicos')}>Serviços</button>
         </div>
 
-                {aba === 'espaco' && (
+        {aba === 'espaco' && (
           <>
             {carregandoEspaco && <p className="carregando">Carregando fotos do espaço…</p>}
             {!carregandoEspaco && fotosEspaco.length === 0 && <p className="galeria-vazia">As fotos do espaço estarão disponíveis em breve.</p>}
