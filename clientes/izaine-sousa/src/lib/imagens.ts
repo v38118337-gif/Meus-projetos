@@ -36,6 +36,10 @@ function extensaoPorMime(tipo: string): string {
   return 'jpg'
 }
 
+export function criarCaminhoImagemGaleria(tipo: string): string {
+  return `espaco/${crypto.randomUUID()}.${extensaoPorMime(tipo)}`
+}
+
 export function criarCaminhoImagemServico(
   servicoId: string,
   tipo: string,
