@@ -62,7 +62,7 @@ export default function AbaGaleria() {
     const enviados: { caminho: string; url: string; legenda: string }[] = []
 
     try {
-      for (const [indice, arquivo] of arquivos.entries()) {
+      for (const arquivo of arquivos) {
         const caminho = criarCaminhoImagemGaleria(arquivo.type)
         const { error: erroUpload } = await supabase.storage
           .from(BUCKET_IMAGENS_SERVICOS)
@@ -83,7 +83,7 @@ export default function AbaGaleria() {
 
       const proximaOrdem = fotos.reduce((maior, foto) => Math.max(maior, foto.ordem), -1) + 1
       const { error: erroBanco } = await supabase.from('galeria').insert(
-        enviados.map((foto) => ({
+        enviados.map((foto, indice) => ({
           url: foto.url,
           legenda: foto.legenda || null,
           ordem: proximaOrdem + indice,
