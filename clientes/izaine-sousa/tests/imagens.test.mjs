@@ -39,3 +39,9 @@ test('recusa formatos não permitidos e arquivos acima de 5 MB', () => {
   assert.match(validarArquivoImagem({ type: 'image/gif', size: 1024 }) ?? '', /JPG, PNG ou WebP/)
   assert.match(validarArquivoImagem({ type: 'image/jpeg', size: 5 * 1024 * 1024 + 1 }) ?? '', /5 MB/)
 })
+
+test('gera caminhos únicos e com extensão correta para fotos do espaço', () => {
+  assert.match(criarCaminhoImagemGaleria('image/jpeg'), /^espaco\/[0-9a-f-]{36}\.jpg$/)
+  assert.match(criarCaminhoImagemGaleria('image/png'), /^espaco\/[0-9a-f-]{36}\.png$/)
+  assert.match(criarCaminhoImagemGaleria('image/webp'), /^espaco\/[0-9a-f-]{36}\.webp$/)
+})
