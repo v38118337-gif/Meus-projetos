@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isAdmin, signOut } from './lib/auth'
+import { signOut } from './lib/auth'
 import { useConfiguracoes } from './lib/hooks'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -17,7 +17,7 @@ import { type ConteudoSite } from './lib/siteContent'
 
 export default function App() {
   const [telaAdmin, setTelaAdmin] = useState(false)
-  const [sessaoAdmin, setSessaoAdmin] = useState(isAdmin())
+  const [sessaoAdmin, setSessaoAdmin] = useState(false)
   const { config } = useConfiguracoes()
   const conteudo = config.conteudo_site as ConteudoSite | undefined
 
