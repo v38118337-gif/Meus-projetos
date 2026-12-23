@@ -108,6 +108,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
             <button
               key={item.id}
               type="button"
+              disabled={salvando}
               className={secaoAtiva === item.id ? 'editor-secao-ativa' : ''}
               onClick={() => { setSecaoAtiva(item.id); setErro(null); setSucesso(false) }}
             >
@@ -132,6 +133,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
                         <textarea
                           id={`paragrafo-${secaoAtiva}-${indice}`}
                           rows={4}
+                          disabled={salvando}
                           value={paragrafo}
                           onChange={(e) => {
                             const lista = Array.isArray(valor) ? [...valor] : []
@@ -141,6 +143,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
                         />
                         <button
                           type="button"
+                          disabled={salvando}
                           className="btn btn-outline-dark btn-pequeno"
                           onClick={() => alterar(campo.chave, (Array.isArray(valor) ? valor : []).filter((_, i) => i !== indice))}
                         >
@@ -150,6 +153,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
                     ))}
                     <button
                       type="button"
+                      disabled={salvando}
                       className="btn btn-outline-dark btn-pequeno"
                       onClick={() => alterar(campo.chave, [...(Array.isArray(valor) ? valor : []), ''])}
                     >
@@ -159,6 +163,7 @@ export default function AbaTextosSite({ conteudoAtual, onRecarregar }: Props) {
                 ) : (
                   <textarea
                     rows={campo.chave.toLowerCase().includes('descricao') || campo.chave.toLowerCase().includes('nota') ? 3 : 2}
+                    disabled={salvando}
                     value={typeof valor === 'string' ? valor : ''}
                     onChange={(e) => alterar(campo.chave, e.target.value)}
                   />
